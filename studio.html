@@ -1,0 +1,1180 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bloom Elegance - Premium Floral Arrangements &amp; Design Studio</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&amp;family=Lora:wght@400;500;600&amp;family=Montserrat:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #fdf2f8;
+      --surface-color: #ffffff;
+      --text-color: #9d174d;
+      --primary-color: #be185d;
+      --secondary-color: #831843;
+    }
+
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    * { box-sizing: border-box; }
+
+    .font-heading { font-family: 'Playfair Display', Georgia, serif; letter-spacing: -0.5px; }
+    .font-body { font-family: 'Lora', Georgia, serif; }
+    .font-accent { font-family: 'Montserrat', sans-serif; }
+
+    .page { display: none; }
+    .page.active { display: block; animation: pageIn 0.5s ease; }
+
+    @keyframes pageIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Floating animation */
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      25% { transform: translateY(-20px) rotate(2deg); }
+      50% { transform: translateY(-40px) rotate(-2deg); }
+      75% { transform: translateY(-20px) rotate(2deg); }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-30px); }
+    }
+
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(190, 24, 93, 0.3), 0 0 40px rgba(190, 24, 93, 0.1); }
+      50% { box-shadow: 0 0 30px rgba(190, 24, 93, 0.6), 0 0 60px rgba(190, 24, 93, 0.2); }
+    }
+
+    @keyframes shimmer {
+      0% { background-position: -1000px 0; }
+      100% { background-position: 1000px 0; }
+    }
+
+    @keyframes slide-up {
+      from { opacity: 0; transform: translateY(60px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slide-down {
+      from { opacity: 0; transform: translateY(-60px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fade-in-scale {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes spin-slow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes bloom {
+      0% { transform: scale(0) rotate(0deg); opacity: 0; }
+      50% { opacity: 1; }
+      100% { transform: scale(1) rotate(360deg); opacity: 0; }
+    }
+
+    .animate-float { animation: float 6s ease-in-out infinite; }
+    .animate-float-slow { animation: floatSlow 8s ease-in-out infinite; }
+    .animate-pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
+    .animate-shimmer { animation: shimmer 3s infinite; background-size: 1000px 100%; }
+    .animate-slide-up { animation: slide-up 0.8s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .animate-slide-down { animation: slide-down 0.8s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .animate-fade-scale { animation: fade-in-scale 0.6s ease; }
+    .animate-spin-slow { animation: spin-slow 20s linear infinite; }
+
+    .nav-link {
+      position: relative;
+      transition: all 0.3s ease;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 3px;
+      background: var(--primary-color);
+      transition: width 0.3s ease;
+      border-radius: 2px;
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+
+    .flower-card {
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .flower-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .flower-card:hover::before {
+      left: 100%;
+    }
+
+    .flower-card:hover {
+      transform: translateY(-16px) scale(1.02);
+      box-shadow: 0 30px 60px rgba(131, 24, 67, 0.25), 0 0 40px rgba(190, 24, 93, 0.1);
+    }
+
+    .hero-gradient {
+      background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 25%, #fbcfe8 50%, #f9a8d4 75%, #ec4899 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-gradient::before {
+      content: '';
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.2) 0%, transparent 50%),
+                  radial-gradient(circle at 80% 80%, rgba(131,24,67,0.1) 0%, transparent 50%);
+      animation: float 20s ease-in-out infinite;
+      top: -50%;
+      left: -50%;
+    }
+
+    .service-icon {
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+    }
+
+    .service-icon:hover {
+      transform: scale(1.15) rotateY(10deg);
+      box-shadow: 0 20px 50px rgba(190, 24, 93, 0.3);
+    }
+
+    .testimonial-card {
+      transition: all 0.4s ease;
+      position: relative;
+      background: linear-gradient(135deg, #fdf2f8 0%, rgba(251, 207, 232, 0.5) 100%);
+      backdrop-filter: blur(10px);
+    }
+
+    .testimonial-card:hover {
+      transform: translateX(12px) translateY(-4px);
+      box-shadow: 0 20px 40px rgba(131, 24, 67, 0.15);
+    }
+
+    .faq-item {
+      transition: all 0.3s ease;
+      background: linear-gradient(135deg, #fdf2f8 0%, rgba(251, 207, 232, 0.3) 100%);
+    }
+
+    .faq-item.active {
+      background: linear-gradient(135deg, #fbcfe8 0%, #fce7f3 100%);
+    }
+
+    .stagger-1 { animation-delay: 0.1s; }
+    .stagger-2 { animation-delay: 0.2s; }
+    .stagger-3 { animation-delay: 0.3s; }
+    .stagger-4 { animation-delay: 0.4s; }
+    .stagger-5 { animation-delay: 0.5s; }
+    .stagger-6 { animation-delay: 0.6s; }
+
+    /* Particle system */
+    .particle {
+      position: fixed;
+      pointer-events: none;
+      animation: float 8s ease-in infinite;
+    }
+
+    /* Canvas styles */
+    #particleCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .content-wrapper {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Glow effects */
+    .glow-text {
+      text-shadow: 0 0 20px rgba(190, 24, 93, 0.4), 0 0 40px rgba(190, 24, 93, 0.2);
+    }
+
+    .button-glow {
+      position: relative;
+      box-shadow: 0 0 20px rgba(190, 24, 93, 0.4), inset 0 0 20px rgba(255,255,255,0.1);
+      transition: all 0.3s ease;
+    }
+
+    .button-glow:hover {
+      box-shadow: 0 0 40px rgba(190, 24, 93, 0.6), inset 0 0 20px rgba(255,255,255,0.2), 0 20px 40px rgba(190, 24, 93, 0.3);
+      transform: translateY(-3px);
+    }
+
+    /* Scroll reveal animations */
+    .scroll-reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .scroll-reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Loading animation */
+    .loader {
+      width: 50px;
+      height: 50px;
+      border: 4px solid rgba(190, 24, 93, 0.2);
+      border-top: 4px solid var(--primary-color);
+      border-radius: 50%;
+      animation: spin-slow 1s linear infinite;
+    }
+
+    /* Card hover effects */
+    .card-hover {
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+    }
+
+    .card-hover::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      border-radius: inherit;
+    }
+
+    .card-hover:hover::after {
+      opacity: 1;
+    }
+
+    /* Gradient animations */
+    @keyframes gradient-shift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .gradient-animate {
+      background-size: 200% 200%;
+      animation: gradient-shift 5s ease infinite;
+    }
+
+    /* Counter animation */
+    .counter {
+      font-weight: bold;
+      font-size: 1.875rem;
+    }
+
+    /* Modal styles */
+    .modal-backdrop {
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+      pointer-events: none;
+    }
+
+    .modal-backdrop.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .modal-content {
+      transform: scale(0.95) translateY(20px);
+      transition: all 0.3s ease;
+    }
+
+    .modal-backdrop.active .modal-content {
+      transform: scale(1) translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .animate-float { animation: float 4s ease-in-out infinite; }
+      #particleCanvas { display: none; }
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full font-body" style="background-color: var(--bg-color);">
+  <canvas id="particleCanvas"></canvas>
+  <div id="app-wrapper" class="w-full h-full overflow-auto content-wrapper"><!-- Header/Navigation -->
+   <header class="sticky top-0 z-50 backdrop-blur-lg" style="background-color: rgba(253, 242, 248, 0.92); border-bottom: 1px solid rgba(190, 24, 93, 0.1);">
+    <nav class="max-w-7xl mx-auto px-6 py-5">
+     <div class="flex items-center justify-between"><a href="#" data-page="home" class="flex items-center gap-3 group relative">
+       <div class="w-14 h-14 rounded-full flex items-center justify-center animate-pulse-glow" style="background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));">
+        <svg class="w-8 h-8" fill="white" viewbox="0 0 24 24"><path d="M12 2C13.5 2 15 3.5 15 5C15 6.5 14 8 12 8C10 8 9 6.5 9 5C9 3.5 10.5 2 12 2ZM12 9C14.5 9 16.5 7 17 5C18.5 5.5 19.5 7 19.5 9C19.5 11 18 12.5 16 12.5C16 12.5 15 12.5 14 12C14.5 13 15 14.5 15 16C15 18 13.5 20 12 22C10.5 20 9 18 9 16C9 14.5 9.5 13 10 12C9 12.5 8 12.5 8 12.5C6 12.5 4.5 11 4.5 9C4.5 7 5.5 5.5 7 5C7.5 7 9.5 9 12 9Z" />
+        </svg>
+       </div>
+       <div><span id="nav-business-name" class="font-heading text-2xl font-bold transition-all" style="color: var(--secondary-color);">Bloom Elegance</span>
+        <p class="font-accent text-xs font-semibold" style="color: var(--primary-color);">FLORAL ARTISTRY</p>
+       </div></a>
+      <ul class="flex items-center gap-8">
+       <li><a href="#" data-page="home" class="nav-link text-lg font-semibold transition-all" style="color: var(--primary-color);">Home</a></li>
+       <li><a href="#" data-page="arrangements" class="nav-link text-lg font-semibold transition-all" style="color: var(--secondary-color);">Arrangements</a></li>
+       <li><a href="#" data-page="studio" class="nav-link text-lg font-semibold transition-all" style="color: var(--secondary-color);">Studio</a></li>
+       <li><a href="#" data-page="about" class="nav-link text-lg font-semibold transition-all" style="color: var(--secondary-color);">About</a></li>
+       <li><a href="#" data-page="contact" class="nav-link text-lg font-semibold transition-all" style="color: var(--secondary-color);">Contact</a></li>
+      </ul>
+     </div>
+    </nav>
+   </header>
+   <main><!-- HOME PAGE -->
+    <section id="page-home" class="page active"><!-- Hero Section with Canvas -->
+     <div class="hero-gradient relative py-32 px-6 overflow-hidden">
+      <div class="absolute inset-0 opacity-30">
+       <svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 1000 600"><defs>
+         <pattern id="dots" x="50" y="50" width="100" height="100" patternunits="userSpaceOnUse">
+          <circle cx="50" cy="50" r="2" fill="rgba(131,24,67,0.1)" />
+         </pattern>
+        </defs> <rect width="1000" height="600" fill="url(#dots)" />
+       </svg>
+      </div>
+      <div class="max-w-7xl mx-auto relative z-10">
+       <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <div class="animate-slide-up">
+         <p class="text-xl mb-3 font-accent font-bold tracking-widest animate-slide-down stagger-1" style="color: var(--primary-color);">LUXURY FLORAL DESIGN</p>
+         <h1 id="hero-heading" class="font-heading text-7xl lg:text-8xl font-bold leading-tight mb-8 glow-text" style="color: var(--secondary-color);">Blooms That Captivate</h1>
+         <p id="hero-subheading" class="text-2xl leading-relaxed mb-12 font-light" style="color: var(--secondary-color);">Experience the art of floral design. Hand-selected botanicals crafted into extraordinary moments. Same-day delivery. Lifetime memories.</p>
+         <div class="flex gap-4 flex-wrap mb-12"><a href="#" data-page="arrangements" class="px-10 py-5 rounded-full font-accent font-bold text-white transition-all hover:scale-110 button-glow shadow-2xl" style="background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));"> Explore Now </a> <a href="#" data-page="studio" class="px-10 py-5 rounded-full font-accent font-bold border-2 transition-all hover:scale-105" style="color: var(--primary-color); border-color: var(--primary-color);"> View Studio </a>
+         </div><!-- Floating Stats -->
+         <div class="grid grid-cols-3 gap-8">
+          <div class="animate-slide-up stagger-2">
+           <p class="counter" style="color: var(--primary-color);">18+</p>
+           <p class="font-accent text-sm font-semibold" style="color: var(--secondary-color);">Years Excellence</p>
+          </div>
+          <div class="animate-slide-up stagger-3">
+           <p class="counter" style="color: var(--primary-color);">75K+</p>
+           <p class="font-accent text-sm font-semibold" style="color: var(--secondary-color);">Creations</p>
+          </div>
+          <div class="animate-slide-up stagger-4">
+           <p class="counter" style="color: var(--primary-color);">24hr</p>
+           <p class="font-accent text-sm font-semibold" style="color: var(--secondary-color);">Express Delivery</p>
+          </div>
+         </div>
+        </div><!-- Animated Hero Visual -->
+        <div class="relative h-96 lg:h-full">
+         <canvas id="heroCanvas" class="w-full h-full" style="background: linear-gradient(135deg, rgba(251,207,232,0.5) 0%, rgba(249,168,212,0.3) 100%); border-radius: 30px;"></canvas>
+        </div>
+       </div>
+      </div>
+     </div><!-- Floating Features -->
+     <div class="py-24 px-6 relative" style="background-color: var(--surface-color);">
+      <div class="max-w-7xl mx-auto">
+       <div class="grid md:grid-cols-4 gap-8">
+        <div class="text-center scroll-reveal animate-slide-up">
+         <div class="w-20 h-20 rounded-full mx-auto mb-6 flex items-center justify-center service-icon gradient-animate" style="background: linear-gradient(135deg, rgba(190,24,93,0.1), rgba(131,24,67,0.1)); background-size: 200% 200%;"><span class="text-4xl">🌿</span>
+         </div>
+         <h3 class="font-heading text-xl font-bold mb-3" style="color: var(--secondary-color);">Ethically Sourced</h3>
+         <p style="color: var(--text-color);">Premium blooms from sustainable growers worldwide</p>
+        </div>
+        <div class="text-center scroll-reveal animate-slide-up stagger-2">
+         <div class="w-20 h-20 rounded-full mx-auto mb-6 flex items-center justify-center service-icon gradient-animate" style="background: linear-gradient(135deg, rgba(190,24,93,0.1), rgba(131,24,67,0.1)); background-size: 200% 200%;"><span class="text-4xl">🎨</span>
+         </div>
+         <h3 class="font-heading text-xl font-bold mb-3" style="color: var(--secondary-color);">Artisan Design</h3>
+         <p style="color: var(--text-color);">Award-winning designers with decades of expertise</p>
+        </div>
+        <div class="text-center scroll-reveal animate-slide-up stagger-3">
+         <div class="w-20 h-20 rounded-full mx-auto mb-6 flex items-center justify-center service-icon gradient-animate" style="background: linear-gradient(135deg, rgba(190,24,93,0.1), rgba(131,24,67,0.1)); background-size: 200% 200%;"><span class="text-4xl">⚡</span>
+         </div>
+         <h3 class="font-heading text-xl font-bold mb-3" style="color: var(--secondary-color);">Express Delivery</h3>
+         <p style="color: var(--text-color);">Same-day delivery within 30km radius</p>
+        </div>
+        <div class="text-center scroll-reveal animate-slide-up stagger-4">
+         <div class="w-20 h-20 rounded-full mx-auto mb-6 flex items-center justify-center service-icon gradient-animate" style="background: linear-gradient(135deg, rgba(190,24,93,0.1), rgba(131,24,67,0.1)); background-size: 200% 200%;"><span class="text-4xl">💎</span>
+         </div>
+         <h3 class="font-heading text-xl font-bold mb-3" style="color: var(--secondary-color);">Guaranteed Fresh</h3>
+         <p style="color: var(--text-color);">14-day freshness guarantee or 100% refund</p>
+        </div>
+       </div>
+      </div>
+     </div><!-- Featured Collections -->
+     <div class="py-32 px-6 gradient-animate" style="background: linear-gradient(135deg, rgba(253,242,248,0.8) 0%, rgba(251,207,232,0.6) 100%); background-size: 200% 200%;">
+      <div class="max-w-7xl mx-auto">
+       <div class="text-center mb-20">
+        <h2 class="font-heading text-6xl font-bold mb-6" style="color: var(--secondary-color);">Signature Collections</h2>
+        <p class="text-2xl max-w-3xl mx-auto font-light" style="color: var(--secondary-color);">Each collection tells a story, crafted with intention and passion</p>
+       </div>
+       <div class="grid md:grid-cols-3 gap-8 mb-12"><!-- Collection 1 -->
+        <div class="flower-card rounded-3xl overflow-hidden shadow-2xl scroll-reveal animate-slide-up stagger-1" style="background: linear-gradient(135deg, var(--surface-color) 0%, rgba(251,207,232,0.2) 100%);">
+         <div class="aspect-square flex items-center justify-center relative overflow-hidden" style="background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%);">
+          <svg class="w-48 h-48 animate-float-slow" viewbox="0 0 200 200" fill="none"><circle cx="100" cy="80" r="35" fill="#fdf2f8" opacity="0.95" /><circle cx="70" cy="100" r="30" fill="#fbcfe8" opacity="0.85" /><circle cx="130" cy="100" r="30" fill="#fbcfe8" opacity="0.85" /><circle cx="85" cy="130" r="28" fill="#fce7f3" opacity="0.8" /><circle cx="115" cy="130" r="28" fill="#fce7f3" opacity="0.8" /><circle cx="100" cy="105" r="25" fill="white" opacity="0.95" /><rect x="97" y="130" width="6" height="50" rx="3" fill="#4ade80" /><ellipse cx="85" cy="160" rx="15" ry="8" fill="#22c55e" opacity="0.75" transform="rotate(-30 85 160)" /><ellipse cx="115" cy="165" rx="15" ry="8" fill="#22c55e" opacity="0.75" transform="rotate(30 115 165)" />
+          </svg>
+         </div>
+         <div class="p-8">
+          <h3 class="font-heading text-3xl font-bold mb-3" style="color: var(--secondary-color);">Romance Eternal</h3>
+          <p class="mb-6 text-lg leading-relaxed" style="color: var(--text-color);">Luxe red roses with premium greens in a bespoke vase. The ultimate symbol of devotion and timeless elegance.</p>
+          <div class="flex items-center justify-between mb-6"><span class="text-4xl font-bold" style="color: var(--primary-color);">$245</span>
+           <div class="text-2xl">
+            ★★★★★
+           </div>
+          </div><button class="w-full px-6 py-4 rounded-full text-lg font-bold text-white transition-all button-glow" style="background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));"> Add to Cart </button>
+         </div>
+        </div><!-- Collection 2 -->
+        <div class="flower-card rounded-3xl overflow-hidden shadow-2xl scroll-reveal animate-slide-up stagger-2" style="background: linear-gradient(135deg, var(--surface-color) 0%, rgba(251,207,232,0.2) 100%);">
+         <div class="aspect-square flex items-center justify-center relative overflow-hidden" style="background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%);">
+          <svg class="w-48 h-48 animate-float-slow" viewbox="0 0 200 200" fill="none" style="animation-delay: 1s;"><circle cx="100" cy="60" r="45" fill="#fef3c7" opacity="0.9" /><circle cx="60" cy="90" r="35" fill="#fcd34d" opacity="0.85" /><circle cx="140" cy="90" r="35" fill="#fcd34d" opacity="0.85" /><circle cx="100" cy="110" r="40" fill="#fef3c7" opacity="0.8" /><rect x="97" y="120" width="6" height="60" rx="3" fill="#4ade80" /><path d="M85 160 Q100 155 115 160" stroke="#22c55e" stroke-width="3" fill="none" opacity="0.7" stroke-linecap="round" />
+          </svg>
+         </div>
+         <div class="p-8">
+          <h3 class="font-heading text-3xl font-bold mb-3" style="color: var(--secondary-color);">Sunshine Paradise</h3>
+          <p class="mb-6 text-lg leading-relaxed" style="color: var(--text-color);">Radiant sunflowers with golden accents. Bring warmth, joy, and positivity to any space with this cheerful masterpiece.</p>
+          <div class="flex items-center justify-between mb-6"><span class="text-4xl font-bold" style="color: var(--primary-color);">$155</span>
+           <div class="text-2xl">
+            ★★★★☆
+           </div>
+          </div><button class="w-full px-6 py-4 rounded-full text-lg font-bold text-white transition-all button-glow" style="background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));"> Add to Cart </button>
+         </div>
+        </div><!-- Collection 3 -->
+        <div class="flower-card rounded-3xl overflow-hidden shadow-2xl scroll-reveal animate-slide-up stagger-3" style="background: linear-gradient(135deg, var(--surface-color) 0%, rgba(251,207,232,0.2) 100%);">
+         <div class="aspect-square flex items-center justify-center relative overflow-hidden" style="background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%);">
+          <svg class="w-48 h-48 animate-float-slow" viewbox="0 0 200 200" fill="none" style="animation-delay: 2s;"><circle cx="100" cy="90" r="50" fill="#fbcfe8" opacity="0.9" /><circle cx="50" cy="80" r="35" fill="#fbcfe8" opacity="0.85" /><circle cx="150" cy="80" r="35" fill="#fbcfe8" opacity="0.85" /><circle cx="70" cy="140" r="30" fill="#f9a8d4" opacity="0.8" /><circle cx="130" cy="140" r="30" fill="#f9a8d4" opacity="0.8" /><rect x="97" y="125" width="6" height="55" rx="3" fill="#4ade80" />
+          </svg>
+         </div>
+         <div class="p-8">
+          <h3 class="font-heading text-3xl font-bold mb-3" style="color: var(--secondary-color);">Pink Dreamscape</h3>
+          <p class="mb-6 text-lg leading-relaxed" style="color: var(--text-color);">A symphony of soft pink peonies and roses. Perfect for engagements, anniversaries, or when words aren't enough.</p>
+          <div class="flex items-center justify-between mb-6"><span class="text-4xl font-bold" style="color: var(--primary-color);">$185</span>
+           <div class="text-2xl">
+            ★★★★★
+           </div>
+          </div><button class="w-full px-6 py-4 rounded-full text-lg font-bold text-white transition-all button-glow" style="background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));"> Add to Cart </button>
+         </div>
+        </div>
+       </div>
+       <div class="text-center"><a href="#" data-page="arrangements" class="inline-block px-10 py-5 rounded-full font-accent font-bold border-2 transition-all hover:scale-105 animate-pulse-glow" style="color: var(--primary-color); border-color: var(--primary-color);"> View All Collections </a>
+       </div>
+      </div>
+     </div><!-- Testimonials Section -->
+     <div class="py-32 px-6" style="background-color: var(--surface-color);">
+      <div class="max-w-7xl mx-auto">
+       <h2 class="font-heading text-6xl font-bold text-center mb-20" style="color: var(--secondary-color);">Loved by Thousands</h2>
+       <div class="grid md:grid-cols-3 gap-8">
+        <div class="testimonial-card rounded-3xl p-8 scroll-reveal animate-slide-up stagger-1">
+         <div class="text-4xl mb-4">
+          ★★★★★
+         </div>
+         <p class="mb-8 italic text-xl leading-relaxed" style="color: var(--text-color);">"The arrangement was absolutely breathtaking. Every flower was perfect, and it arrived on time. This will be my go-to florist for all occasions!"</p>
+         <div>
+          <p class="font-heading text-lg font-bold" style="color: var(--secondary-color);">Sophie Mitchell</p>
+          <p class="font-accent text-sm font-semibold" style="color: var(--primary-color);">Wedding Client</p>
+         </div>
+        </div>
+        <div class="testimonial-card rounded-3xl p-8 scroll-reveal animate-slide-up stagger-2">
+         <div class="text-4xl mb-4">
+          ★★★★★
+         </div>
+         <p class="mb-8 italic text-xl leading-relaxed" style="color: var(--text-color);">"I ordered for my mother's birthday and she literally cried when she saw them. The attention to detail is unmatched. Worth every penny!"</p>
+         <div>
+          <p class="font-heading text-lg font-bold" style="color: var(--secondary-color);">James Chen</p>
+          <p class="font-accent text-sm font-semibold" style="color: var(--primary-color);">Verified Customer</p>
+         </div>
+        </div>
+        <div class="testimonial-card rounded-3xl p-8 scroll-reveal animate-slide-up stagger-3">
+         <div class="text-4xl mb-4">
+          ★★★★★
+         </div>
+         <p class="mb-8 italic text-xl leading-relaxed" style="color: var(--text-color);">"Their subscription service is incredible. Fresh flowers arrive every week, and each arrangement is uniquely beautiful. Customer service is pristine!"</p>
+         <div>
+          <p class="font-heading text-lg font-bold" style="color: var(--secondary-color);">Emma Rodriguez</p>
+          <p class="font-accent text-sm font-semibold" style="color: var(--primary-color);">Subscriber for 2+ years</p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div><!-- CTA Section -->
+     <div class="py-32 px-6 relative overflow-hidden" style="background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);">
+      <div class="absolute inset-0 opacity-10">
+       <svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 1000 400"><defs>
+         <pattern id="floral-pattern" x="0" y="0" width="200" height="200" patternunits="userSpaceOnUse">
+          <circle cx="50" cy="50" r="8" fill="white" opacity="0.1" />
+          <circle cx="150" cy="100" r="6" fill="white" opacity="0.1" />
+          <circle cx="100" cy="150" r="7" fill="white" opacity="0.1" />
+         </pattern>
+        </defs> <rect width="1000" height="400" fill="url(#floral-pattern)" />
+       </svg>
+      </div>
+      <div class="max-w-5xl mx-auto text-center relative z-10">
+       <h2 class="font-heading text-6xl font-bold mb-8 text-white">Ready to Create Magic?</h2>
+       <p class="text-2xl mb-12 text-pink-100">Join thousands of satisfied customers. Order now and experience the difference.</p><a href="#" data-page="arrangements" class="inline-block px-12 py-6 rounded-full font-accent font-bold text-white transition-all button-glow" style="background: var(--surface-color); color: var(--primary-color);"> Start Your Order Today </a>
+      </div>
+     </div>
+    </section><!-- ARRANGEMENTS PAGE -->
+    <section id="page-arrangements" class="page">
+     <div class="hero-gradient py-24 px-6">
+      <div class="max-w-7xl mx-auto text-center animate-slide-down">
+       <h1 class="font-heading text-6xl font-bold mb-8" style="color: var(--secondary-color);">Our Arrangements</h1>
+       <p class="text-2xl font-light" style="color: var(--secondary-color);">Curated collections for every moment and emotion</p>
+      </div>
+     </div>
+     <div class="py-32 px-6" style="background-color: var(--surface-color);">
+      <div class="max-w-7xl mx-auto"><!-- Filter Tabs -->
+       <div class="flex flex-wrap gap-4 justify-center mb-16"><button class="filter-btn px-8 py-4 rounded-full font-accent font-bold transition-all active button-glow" data-filter="all" style="background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); color: white;"> All Collections </button> <button class="filter-btn px-8 py-4 rounded-full font-accent font-bold transition-all border-2 hover:scale-105" data-filter="romantic" style="border-color: var(--primary-color); color: var(--primary-color);"> Romantic </button> <button class="filter-btn px-8 py-4 rounded-full font-accent font-bold transition-all border-2 hover:scale-105" data-filter="celebration" style="border-color: var(--primary-color); color: var(--primary-color);"> Celebration </button> <button class="filter-btn px-8 py-4 rounded-full font-accent font-bold transition-all border-2 hover:scale-105" data-filter="sympathy" style="border-color: var(--primary-color); color: var(--primary-color);"> Sympathy </button> <button class="filter-btn px-8 py-4 rounded-full font-accent font-bold transition-all border-2 hover:scale-105" data-filter="corporate" style="border-color: var(--primary-color); color: var(--primary-color);"> Corporate </button>
+       </div>
+       <div class="grid md:grid-cols-4 gap-8" id="arrangements-grid"><!-- Romantic -->
+        <div class="arrangement-item flower-card rounded-3xl overflow-hidden shadow-xl scroll-reveal animate-slide-up" data-category="romantic" style="background: linear-gradient(135deg, var(--surface-color) 0%, rgba(251,207,232,0.2) 100%);">
+         <div class="aspect-square flex items-center justify-center relative" style="background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%);"><span class="text-8xl animate-float-slow">🌹</span>
+         </div>
+         <div class="p-6">
+          <h3 class="font-heading text-2xl font-bold mb-2" style="color: var(--secondary-color);">Crimson Romance</h3>
+          <p class="text-sm mb-4 font-light" style="color: var(--text-color);">24 premium red roses</p>
+          <p class="text-3xl font-bold mb-4" style="color: var(--primary-color);">$245</p><button class="w-full px-4 py-3 rounded-xl text-sm font-bold text-white transition-all button-glow" style="background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));"> Add to Cart </button>
+         </div>
+        </div>
+        <div class="arrangement-item flower-card rounded-3xl overflow-hidden shadow-xl scroll-reveal animate-slide-up stagger-2" data-category="romantic" style="background: linear-gradient(135deg, var(--surface-color) 0%, rgba(251,207,232,0.2) 100%);">
+         <div class="aspect-square flex items-center justify-center relative" style="background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%);"><span class="text-8xl animate-float-slow" style="animation-delay: 1s;">💐</span>
+         </div>
+         <div class="p-6">
+          <h3 class="font-heading text-2xl font-bold mb-2" style="color: var(--secondary-color);">Pink Serenity</h3>
+          <p class="text-sm mb-4 font-light" style="color: var(--text-color);">Mixed pink arrangement</p>
+          <p class="text-3xl font-bold mb-4" style="color: var(--primary-color);">$185</p><button class="w-full px-4 py-3 rounded-xl text-sm font-bold text-white transition-all button-glow" style="background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));"> Add to Cart </button>
+         </div>
+        </div>
+        <div class="arrangement-item flower-card rounded-3xl overflow-hidden shadow-xl scroll-reveal animate-slide-up stagger-3" data-category="romantic" style="background: linear-gradient(135deg, var(--surface-color) 0%, rgba(251,207,232,0.2) 100%);">
+         <div class="aspect-square flex items-center justify-center relative" style="background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%);"><span class="text-8xl animate-float-slow" style="animation-delay: 2s;">🌷</span>
+         </div>
+         <div class="p-6">
+          <h3 class="font-heading text-2xl font-bold mb-2" style="color: var(--secondary-color);">Tulip Dreams</h3>
+          <p class="text-sm mb-4 font-light" style="color: var(--text-color);">Spring tulip collection</p>
+          <p class="text-3xl font-bold mb-4" style="color: var(--primary-color);">$155</p><button class="w-full px-4 py-3 rounded-xl text-sm font-bold text-white transition-all button-glow" style="background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));"> Add to Cart </button>
+         </div>
+        </div><!-- Celebration -->
+        <div class="arrangement-item flower-card rounded-3xl overflow-hidden shadow-xl scroll-reveal animate-slide-up stagger-4 hidden" data-category="celebration" style="background: linear-gradient(135deg, var(--surface-color) 0%, rgba(251,207,232,0.2) 100%);">
+         <div class="aspect-square flex items-center justify-center relative" style="background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%);"><span class="text-8xl animate-float-slow">🎉</span>
+         </div>
+         <div class="p-6">
+          <h3 class="font-heading text-2xl font-bold mb-2" style="color: var(--secondary-color);">Rainbow Jubilee</h3>
+          <p class="text-sm mb-4 font-light" style="color: var(--text-color);">Vibrant mixed blooms</p>
+          <p class="text-3xl font-bold mb-4" style="color: var(--primary-color);">$275</p><button class="w-full px-4 py-3 rounded-xl text-sm font-bold text-white transition-all button-glow" style="background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));"> Add to Cart </button>
+         </div>
+        </div>
+        <div class="arrangement-item flower-card rounded-3xl overflow-hidden shadow-xl scroll-reveal animate-slide-up hidden" data-category="celebration" style="background: linear-gradient(135deg, var(--surface-color) 0%, rgba(251,207,232,0.2) 100%);">
+         <div class="aspect-square flex items-center justify-center relative" style="background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%);"><span class="text-8xl animate-float-slow" style="animation-delay: 1s;">🌻</span>
+         </div>
+         <div class="p-6">
+          <h3 class="font-heading text-2xl font-bold mb-2" style="color: var(--secondary-color);">Sunshine Glow</h3>
+          <p class="text-sm mb-4 font-light" style="color: var(--text-color);">Golden sunflowers</p>
+          <p class="text-3xl font-bold mb-4" style="color: var(--primary-color);">$165</p><button class="w-full px-4 py-3 rounded-xl text-sm font-bold text-white transition-all button-glow" style="background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));"> Add to Cart </button>
+         </div>
+        </div><!-- Sympathy -->
+        <div class="arrangement-item flower-card rounded-3xl overflow-hidden shadow-xl scroll-reveal animate-slide-up hidden" data-category="sympathy" style="background: linear-gradient(135deg, var(--surface-color) 0%, rgba(251,207,232,0.2) 100%);">
+         <div class="aspect-square flex items-center justify-center relative" style="background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%);"><span class="text-8xl animate-float-slow">🤍</span>
+         </div>
+         <div class="p-6">
+          <h3 class="font-heading text-2xl font-bold mb-2" style="color: var(--secondary-color);">Peaceful Rest</h3>
+          <p class="text-sm mb-4 font-light" style="color: var(--text-color);">White &amp; cream flowers</p>
+          <p class="text-3xl font-bold mb-4" style="color: var(--primary-color);">$225</p><button class="w-full px-4 py-3 rounded-xl text-sm font-bold text-white transition-all button-glow" style="background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));"> Add to Cart </button>
+         </div>
+        </div><!-- Corporate -->
+        <div class="arrangement-item flower-card rounded-3xl overflow-hidden shadow-xl scroll-reveal animate-slide-up hidden" data-category="corporate" style="background: linear-gradient(135deg, var(--surface-color) 0%, rgba(251,207,232,0.2) 100%);">
+         <div class="aspect-square flex items-center justify-center relative" style="background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%);"><span class="text-8xl animate-float-slow" style="animation-delay: 2s;">💼</span>
+         </div>
+         <div class="p-6">
+          <h3 class="font-heading text-2xl font-bold mb-2" style="color: var(--secondary-color);">Executive Premium</h3>
+          <p class="text-sm mb-4 font-light" style="color: var(--text-color);">Luxury arrangement</p>
+          <p class="text-3xl font-bold mb-4" style="color: var(--primary-color);">$425</p><button class="w-full px-4 py-3 rounded-xl text-sm font-bold text-white transition-all button-glow" style="background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));"> Add to Cart </button>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- STUDIO PAGE -->
+    <section id="page-studio" class="page">
+     <div class="hero-gradient py-24 px-6">
+      <div class="max-w-7xl mx-auto text-center animate-slide-down">
+       <h1 class="font-heading text-6xl font-bold mb-8" style="color: var(--secondary-color);">Our Design Studio</h1>
+       <p class="text-2xl font-light" style="color: var(--secondary-color);">Where creativity meets nature</p>
+      </div>
+     </div>
+     <div class="py-32 px-6" style="background-color: var(--surface-color);">
+      <div class="max-w-7xl mx-auto"><!-- Studio Overview -->
+       <div class="mb-32">
+        <h2 class="font-heading text-5xl font-bold mb-12 text-center" style="color: var(--secondary-color);">Award-Winning Design Team</h2>
+        <div class="grid md:grid-cols-2 gap-16 items-center">
+         <div class="animate-slide-up">
+          <p class="text-xl leading-relaxed mb-8 font-light" style="color: var(--text-color);">Our studio houses 15 master florists with over 200 combined years of experience. Each designer has won international competitions and trained under the world's best. We don't just arrange flowers—we create living art.</p>
+          <p class="text-xl leading-relaxed mb-8 font-light" style="color: var(--text-color);">Every arrangement that leaves our studio undergoes rigorous quality checks. We use only A-grade flowers, hand-selected from sustainable growers. Your arrangement is a masterpiece, treated like no other.</p>
+          <div class="flex flex-wrap gap-4"><span class="px-6 py-3 rounded-full font-accent font-bold" style="background: rgba(190,24,93,0.1); color: var(--primary-color);">🏆 15 Awards</span> <span class="px-6 py-3 rounded-full font-accent font-bold" style="background: rgba(190,24,93,0.1); color: var(--primary-color);">👥 20+ Masters</span> <span class="px-6 py-3 rounded-full font-accent font-bold" style="background: rgba(190,24,93,0.1); color: var(--primary-color);">🌍 Global Flowers</span>
+          </div>
+         </div>
+         <div class="relative h-96">
+          <canvas id="studioCanvas" class="w-full h-full rounded-3xl" style="background: linear-gradient(135deg, rgba(251,207,232,0.5) 0%, rgba(249,168,212,0.3) 100%);"></canvas>
+         </div>
+        </div>
+       </div><!-- Services -->
+       <div class="mb-32">
+        <h2 class="font-heading text-5xl font-bold mb-16 text-center" style="color: var(--secondary-color);">Our Services</h2>
+        <div class="grid md:grid-cols-2 gap-8">
+         <div class="rounded-3xl p-8 scroll-reveal animate-slide-up card-hover shadow-lg" style="background: linear-gradient(135deg, rgba(253,242,248,0.8) 0%, rgba(251,207,232,0.4) 100%);">
+          <div class="w-24 h-24 rounded-full mx-auto mb-6 flex items-center justify-center service-icon gradient-animate" style="background: linear-gradient(135deg, rgba(190,24,93,0.1), rgba(131,24,67,0.1)); background-size: 200% 200%;"><span class="text-5xl">💒</span>
+          </div>
+          <h3 class="font-heading text-2xl font-bold text-center mb-4" style="color: var(--secondary-color);">Wedding Florals</h3>
+          <p class="text-center text-lg leading-relaxed" style="color: var(--text-color);">Complete floral packages for your big day. From bridal bouquets to stunning venue décor, we handle every detail with love and precision.</p>
+         </div>
+         <div class="rounded-3xl p-8 scroll-reveal animate-slide-up stagger-1 card-hover shadow-lg" style="background: linear-gradient(135deg, rgba(253,242,248,0.8) 0%, rgba(251,207,232,0.4) 100%);">
+          <div class="w-24 h-24 rounded-full mx-auto mb-6 flex items-center justify-center service-icon gradient-animate" style="background: linear-gradient(135deg, rgba(190,24,93,0.1), rgba(131,24,67,0.1)); background-size: 200% 200%;"><span class="text-5xl">🏢</span>
+          </div>
+          <h3 class="font-heading text-2xl font-bold text-center mb-4" style="color: var(--secondary-color);">Corporate Events</h3>
+          <p class="text-center text-lg leading-relaxed" style="color: var(--text-color);">Professional arrangements for conferences, galas, and office spaces. We elevate your event with sophisticated floral design.</p>
+         </div>
+         <div class="rounded-3xl p-8 scroll-reveal animate-slide-up stagger-2 card-hover shadow-lg" style="background: linear-gradient(135deg, rgba(253,242,248,0.8) 0%, rgba(251,207,232,0.4) 100%);">
+          <div class="w-24 h-24 rounded-full mx-auto mb-6 flex items-center justify-center service-icon gradient-animate" style="background: linear-gradient(135deg, rgba(190,24,93,0.1), rgba(131,24,67,0.1)); background-size: 200% 200%;"><span class="text-5xl">📬</span>
+          </div>
+          <h3 class="font-heading text-2xl font-bold text-center mb-4" style="color: var(--secondary-color);">Subscriptions</h3>
+          <p class="text-center text-lg leading-relaxed" style="color: var(--text-color);">Weekly or monthly fresh flower deliveries. Enjoy changing arrangements curated by our masters. Brightens every day.</p>
+         </div>
+         <div class="rounded-3xl p-8 scroll-reveal animate-slide-up stagger-3 card-hover shadow-lg" style="background: linear-gradient(135deg, rgba(253,242,248,0.8) 0%, rgba(251,207,232,0.4) 100%);">
+          <div class="w-24 h-24 rounded-full mx-auto mb-6 flex items-center justify-center service-icon gradient-animate" style="background: linear-gradient(135deg, rgba(190,24,93,0.1), rgba(131,24,67,0.1)); background-size: 200% 200%;"><span class="text-5xl">🎓</span>
+          </div>
+          <h3 class="font-heading text-2xl font-bold text-center mb-4" style="color: var(--secondary-color);">Workshops</h3>
+          <p class="text-center text-lg leading-relaxed" style="color: var(--text-color);">Learn from master florists. Our interactive workshops teach design principles, techniques, and creative expression through florals.</p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- ABOUT PAGE -->
+    <section id="page-about" class="page">
+     <div class="hero-gradient py-24 px-6">
+      <div class="max-w-7xl mx-auto text-center animate-slide-down">
+       <h1 id="about-title" class="font-heading text-6xl font-bold mb-8" style="color: var(--secondary-color);">Our Legacy</h1>
+       <p class="text-2xl font-light" style="color: var(--secondary-color);">Founded on passion, built on excellence</p>
+      </div>
+     </div>
+     <div class="py-32 px-6" style="background-color: var(--surface-color);">
+      <div class="max-w-7xl mx-auto">
+       <div class="grid lg:grid-cols-2 gap-16 items-center mb-32">
+        <div class="relative h-96">
+         <canvas id="aboutCanvas" class="w-full h-full rounded-3xl" style="background: linear-gradient(135deg, rgba(251,207,232,0.5) 0%, rgba(249,168,212,0.3) 100%);"></canvas>
+        </div>
+        <div class="animate-slide-up">
+         <h2 class="font-heading text-5xl font-bold mb-8" style="color: var(--secondary-color);">A Passion Story</h2>
+         <p id="about-history" class="text-xl leading-relaxed mb-6 font-light" style="color: var(--text-color);">In 2006, Elena founded Bloom Elegance with a simple vision: to revolutionize floral design. What started as a solo operation in a small studio has blossomed into an award-winning company recognized globally for innovation and artistry.</p>
+         <p class="text-xl leading-relaxed mb-6 font-light" style="color: var(--text-color);">Every arrangement tells a story. Every bloom carries intention. We've been honored to be part of thousands of life's most precious moments—proposals, celebrations, farewells, and everything in between.</p>
+         <div class="grid grid-cols-3 gap-6">
+          <div class="p-4 rounded-xl" style="background: rgba(190,24,93,0.1);">
+           <p class="text-3xl font-bold" style="color: var(--primary-color);">18+</p>
+           <p class="font-accent font-semibold text-sm" style="color: var(--secondary-color);">Years</p>
+          </div>
+          <div class="p-4 rounded-xl" style="background: rgba(190,24,93,0.1);">
+           <p class="text-3xl font-bold" style="color: var(--primary-color);">75K+</p>
+           <p class="font-accent font-semibold text-sm" style="color: var(--secondary-color);">Creations</p>
+          </div>
+          <div class="p-4 rounded-xl" style="background: rgba(190,24,93,0.1);">
+           <p class="text-3xl font-bold" style="color: var(--primary-color);">20+</p>
+           <p class="font-accent font-semibold text-sm" style="color: var(--secondary-color);">Masters</p>
+          </div>
+         </div>
+        </div>
+       </div><!-- Mission & Values -->
+       <div class="rounded-3xl p-12 mb-32 card-hover shadow-xl" style="background: linear-gradient(135deg, rgba(131,24,67,0.05) 0%, rgba(190,24,93,0.05) 100%);">
+        <div class="grid md:grid-cols-2 gap-16">
+         <div>
+          <h2 class="font-heading text-4xl font-bold mb-6" style="color: var(--secondary-color);">Our Mission</h2>
+          <p id="about-mission" class="text-xl leading-relaxed" style="color: var(--text-color);">To transform moments into memories through extraordinary floral art. We believe flowers have the power to heal, celebrate, and connect us to what truly matters. Each creation is an investment in joy.</p>
+         </div>
+         <div>
+          <h2 class="font-heading text-4xl font-bold mb-6" style="color: var(--secondary-color);">Our Values</h2>
+          <ul class="space-y-4 text-lg" style="color: var(--text-color);">
+           <li class="flex items-start gap-3"><span class="text-2xl" style="color: var(--primary-color);">🌱</span> <span>Sustainability &amp; ethics in every stem</span></li>
+           <li class="flex items-start gap-3"><span class="text-2xl" style="color: var(--primary-color);">🎨</span> <span>Artistry without compromise</span></li>
+           <li class="flex items-start gap-3"><span class="text-2xl" style="color: var(--primary-color);">❤️</span> <span>Customer care at the core</span></li>
+           <li class="flex items-start gap-3"><span class="text-2xl" style="color: var(--primary-color);">🌍</span> <span>Community-first approach</span></li>
+           <li class="flex items-start gap-3"><span class="text-2xl" style="color: var(--primary-color);">💪</span> <span>Excellence in everything</span></li>
+          </ul>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- CONTACT PAGE -->
+    <section id="page-contact" class="page">
+     <div class="hero-gradient py-24 px-6">
+      <div class="max-w-7xl mx-auto text-center animate-slide-down">
+       <h1 class="font-heading text-6xl font-bold mb-8" style="color: var(--secondary-color);">Let's Create Together</h1>
+       <p class="text-2xl font-light" style="color: var(--secondary-color);">We're here to help make your moment extraordinary</p>
+      </div>
+     </div>
+     <div class="py-32 px-6" style="background-color: var(--surface-color);">
+      <div class="max-w-7xl mx-auto">
+       <div class="grid lg:grid-cols-3 gap-12 mb-24"><!-- Contact Form -->
+        <div class="lg:col-span-2 rounded-3xl p-10 shadow-2xl card-hover" style="background: linear-gradient(135deg, rgba(253,242,248,0.8) 0%, rgba(251,207,232,0.4) 100%);">
+         <h2 class="font-heading text-4xl font-bold mb-10" style="color: var(--secondary-color);">Send us a Message</h2>
+         <form id="contact-form" class="space-y-8">
+          <div class="grid md:grid-cols-2 gap-6">
+           <div><label for="name" class="block text-lg font-semibold mb-3" style="color: var(--secondary-color);">Your Name *</label> <input type="text" id="name" name="name" required class="w-full px-6 py-4 rounded-2xl border-2 focus:outline-none transition-all text-lg" style="border-color: rgba(190,24,93,0.3); background-color: white;" placeholder="Elena Rodriguez">
+           </div>
+           <div><label for="email" class="block text-lg font-semibold mb-3" style="color: var(--secondary-color);">Email *</label> <input type="email" id="email" name="email" required class="w-full px-6 py-4 rounded-2xl border-2 focus:outline-none transition-all text-lg" style="border-color: rgba(190,24,93,0.3); background-color: white;" placeholder="you@example.com">
+           </div>
+          </div>
+          <div><label for="subject" class="block text-lg font-semibold mb-3" style="color: var(--secondary-color);">Subject *</label> <select id="subject" name="subject" required class="w-full px-6 py-4 rounded-2xl border-2 focus:outline-none transition-all text-lg" style="border-color: rgba(190,24,93,0.3); background-color: white;"> <option value="">Select a topic</option> <option value="order">Custom Order</option> <option value="wedding">Wedding Consultation</option> <option value="corporate">Corporate Event</option> <option value="subscription">Subscription</option> <option value="workshop">Workshop</option> <option value="inquiry">General Inquiry</option> </select>
+          </div>
+          <div><label for="message" class="block text-lg font-semibold mb-3" style="color: var(--secondary-color);">Message *</label> <textarea id="message" name="message" rows="6" required class="w-full px-6 py-4 rounded-2xl border-2 focus:outline-none transition-all text-lg resize-none" style="border-color: rgba(190,24,93,0.3); background-color: white;" placeholder="Tell us your vision..."></textarea>
+          </div><button type="submit" class="w-full py-5 rounded-2xl font-accent font-bold text-white transition-all button-glow text-lg" style="background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));"> Send Message </button>
+         </form>
+         <div id="form-success" class="hidden mt-8 p-6 rounded-2xl text-center animate-fade-scale" style="background: linear-gradient(135deg, #d1fae5, #a7f3d0);"><span class="text-5xl">✨</span>
+          <p class="font-heading text-2xl font-bold mt-3" style="color: #065f46;">Thank you! We'll be in touch within 2 hours.</p>
+         </div>
+        </div><!-- Contact Info -->
+        <div class="space-y-8">
+         <div class="rounded-3xl p-8 shadow-lg card-hover" style="background: linear-gradient(135deg, rgba(131,24,67,0.05) 0%, rgba(190,24,93,0.05) 100%);">
+          <h3 class="font-heading text-2xl font-bold mb-8" style="color: var(--secondary-color);">Get in Touch</h3>
+          <div class="space-y-6">
+           <div class="flex items-start gap-4">
+            <div class="w-14 h-14 rounded-full flex-shrink-0 flex items-center justify-center flex-col service-icon gradient-animate" style="background: linear-gradient(135deg, rgba(190,24,93,0.1), rgba(131,24,67,0.1)); background-size: 200% 200%;"><span class="text-2xl">📍</span>
+            </div>
+            <div>
+             <h4 class="font-semibold text-lg mb-1" style="color: var(--secondary-color);">Studio Location</h4>
+             <p id="contact-address" style="color: var(--text-color);" class="leading-relaxed">456 Petal Lane<br>
+              Garden District, NY 10021</p>
+            </div>
+           </div>
+           <div class="flex items-start gap-4">
+            <div class="w-14 h-14 rounded-full flex-shrink-0 flex items-center justify-center service-icon gradient-animate" style="background: linear-gradient(135deg, rgba(190,24,93,0.1), rgba(131,24,67,0.1)); background-size: 200% 200%;"><span class="text-2xl">📞</span>
+            </div>
+            <div>
+             <h4 class="font-semibold text-lg mb-1" style="color: var(--secondary-color);">Phone</h4>
+             <p id="contact-phone" style="color: var(--text-color);">(555) BLOOMS-1</p>
+            </div>
+           </div>
+           <div class="flex items-start gap-4">
+            <div class="w-14 h-14 rounded-full flex-shrink-0 flex items-center justify-center service-icon gradient-animate" style="background: linear-gradient(135deg, rgba(190,24,93,0.1), rgba(131,24,67,0.1)); background-size: 200% 200%;"><span class="text-2xl">✉️</span>
+            </div>
+            <div>
+             <h4 class="font-semibold text-lg mb-1" style="color: var(--secondary-color);">Email</h4>
+             <p id="contact-email" style="color: var(--text-color);">hello@bloomelegance.com</p>
+            </div>
+           </div>
+           <div class="flex items-start gap-4">
+            <div class="w-14 h-14 rounded-full flex-shrink-0 flex items-center justify-center service-icon gradient-animate" style="background: linear-gradient(135deg, rgba(190,24,93,0.1), rgba(131,24,67,0.1)); background-size: 200% 200%;"><span class="text-2xl">🕐</span>
+            </div>
+            <div>
+             <h4 class="font-semibold text-lg mb-1" style="color: var(--secondary-color);">Hours</h4>
+             <p style="color: var(--text-color); leading-relaxed">Mon-Fri: 9am - 8pm<br>
+              Sat: 10am - 7pm<br>
+              Sun: 11am - 5pm</p>
+            </div>
+           </div>
+          </div>
+         </div><!-- Social Links -->
+         <div class="rounded-3xl p-8 shadow-lg card-hover" style="background: linear-gradient(135deg, rgba(131,24,67,0.05) 0%, rgba(190,24,93,0.05) 100%);">
+          <h3 class="font-heading text-2xl font-bold mb-6" style="color: var(--secondary-color);">Follow Our Journey</h3>
+          <div class="flex gap-4 flex-wrap"><a href="#" class="w-16 h-16 rounded-full flex items-center justify-center transition-all hover:scale-125 button-glow" style="background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));">
+            <svg class="w-7 h-7" fill="white" viewbox="0 0 24 24">
+             <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073z" />
+            </svg></a> <a href="#" class="w-16 h-16 rounded-full flex items-center justify-center transition-all hover:scale-125 button-glow" style="background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));">
+            <svg class="w-7 h-7" fill="white" viewbox="0 0 24 24">
+             <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+            </svg></a> <a href="#" class="w-16 h-16 rounded-full flex items-center justify-center transition-all hover:scale-125 button-glow" style="background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));">
+            <svg class="w-7 h-7" fill="white" viewbox="0 0 24 24">
+             <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+            </svg></a>
+          </div>
+         </div>
+        </div>
+       </div><!-- FAQ Section -->
+       <div class="max-w-4xl mx-auto">
+        <h2 class="font-heading text-5xl font-bold text-center mb-16" style="color: var(--secondary-color);">Frequently Asked</h2>
+        <div class="space-y-4">
+         <div class="faq-item rounded-2xl overflow-hidden border-2 scroll-reveal" style="border-color: rgba(190,24,93,0.2);"><button class="faq-toggle w-full px-8 py-6 flex items-center justify-between font-heading text-xl font-bold transition-all" style="color: var(--secondary-color);"> <span>How long do arrangements last?</span> <span class="text-3xl">+</span> </button>
+          <div class="faq-answer hidden px-8 py-6" style="background: linear-gradient(135deg, rgba(253,242,248,0.8) 0%, rgba(251,207,232,0.4) 100%); color: var(--text-color); font-size: 1.125rem; line-height: 1.75; max-height: 0; overflow: hidden; transition: all 0.3s ease;">
+           With proper care—fresh water changes every 2 days, cool environment, away from sunlight—most arrangements last 10-14 days. We guarantee 14 days or your money back.
+          </div>
+         </div>
+         <div class="faq-item rounded-2xl overflow-hidden border-2 scroll-reveal stagger-1" style="border-color: rgba(190,24,93,0.2);"><button class="faq-toggle w-full px-8 py-6 flex items-center justify-between font-heading text-xl font-bold transition-all" style="color: var(--secondary-color);"> <span>Do you offer same-day delivery?</span> <span class="text-3xl">+</span> </button>
+          <div class="faq-answer hidden px-8 py-6" style="background: linear-gradient(135deg, rgba(253,242,248,0.8) 0%, rgba(251,207,232,0.4) 100%); color: var(--text-color); font-size: 1.125rem; line-height: 1.75; max-height: 0; overflow: hidden; transition: all 0.3s ease;">
+           Yes! Orders placed before 2pm are delivered same day within our 30km delivery zone. Express shipping available nationwide via courier.
+          </div>
+         </div>
+         <div class="faq-item rounded-2xl overflow-hidden border-2 scroll-reveal stagger-2" style="border-color: rgba(190,24,93,0.2);"><button class="faq-toggle w-full px-8 py-6 flex items-center justify-between font-heading text-xl font-bold transition-all" style="color: var(--secondary-color);"> <span>Can I customize arrangements?</span> <span class="text-3xl">+</span> </button>
+          <div class="faq-answer hidden px-8 py-6" style="background: linear-gradient(135deg, rgba(253,242,248,0.8) 0%, rgba(251,207,232,0.4) 100%); color: var(--text-color); font-size: 1.125rem; line-height: 1.75; max-height: 0; overflow: hidden; transition: all 0.3s ease;">
+           Absolutely! Custom arrangements are our specialty. Share your vision, budget, and occasion. Our master designers will create a bespoke arrangement just for you.
+          </div>
+         </div>
+         <div class="faq-item rounded-2xl overflow-hidden border-2 scroll-reveal stagger-3" style="border-color: rgba(190,24,93,0.2);"><button class="faq-toggle w-full px-8 py-6 flex items-center justify-between font-heading text-xl font-bold transition-all" style="color: var(--secondary-color);"> <span>What makes your flowers special?</span> <span class="text-3xl">+</span> </button>
+          <div class="faq-answer hidden px-8 py-6" style="background: linear-gradient(135deg, rgba(253,242,248,0.8) 0%, rgba(251,207,232,0.4) 100%); color: var(--text-color); font-size: 1.125rem; line-height: 1.75; max-height: 0; overflow: hidden; transition: all 0.3s ease;">
+           We source only A-grade, premium flowers from sustainable growers. Every arrangement is created by award-winning designers. Quality, freshness, and artistry are guaranteed.
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section>
+   </main><!-- Footer -->
+   <footer class="py-24 px-6" style="background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));">
+    <div class="max-w-7xl mx-auto">
+     <div class="grid md:grid-cols-4 gap-12 mb-16">
+      <div>
+       <div class="flex items-center gap-3 mb-6">
+        <div class="w-12 h-12 rounded-full flex items-center justify-center flex-col" style="background-color: rgba(255,255,255,0.2);"><span class="text-2xl">🌸</span>
+        </div><span id="footer-business-name" class="font-heading text-2xl font-bold text-white">Bloom Elegance</span>
+       </div>
+       <p class="text-pink-100 text-lg leading-relaxed font-light">Crafting extraordinary moments through the art and beauty of flowers since 2006.</p>
+      </div>
+      <div>
+       <h3 class="font-heading text-xl font-bold text-white mb-8">Quick Links</h3>
+       <ul class="space-y-4 text-lg">
+        <li><a href="#" data-page="home" class="text-pink-200 hover:text-white transition-colors font-light">Home</a></li>
+        <li><a href="#" data-page="arrangements" class="text-pink-200 hover:text-white transition-colors font-light">Collections</a></li>
+        <li><a href="#" data-page="studio" class="text-pink-200 hover:text-white transition-colors font-light">Studio</a></li>
+        <li><a href="#" data-page="about" class="text-pink-200 hover:text-white transition-colors font-light">About</a></li>
+       </ul>
+      </div>
+      <div>
+       <h3 class="font-heading text-xl font-bold text-white mb-8">Services</h3>
+       <ul class="space-y-4 text-lg">
+        <li><a href="#" class="text-pink-200 hover:text-white transition-colors font-light">Wedding Florals</a></li>
+        <li><a href="#" class="text-pink-200 hover:text-white transition-colors font-light">Corporate Events</a></li>
+        <li><a href="#" class="text-pink-200 hover:text-white transition-colors font-light">Subscriptions</a></li>
+        <li><a href="#" class="text-pink-200 hover:text-white transition-colors font-light">Workshops</a></li>
+       </ul>
+      </div>
+      <div>
+       <h3 class="font-heading text-xl font-bold text-white mb-8">Newsletter</h3>
+       <p class="text-pink-100 mb-6 font-light">Get floral inspiration delivered weekly</p>
+       <form id="newsletter-form" class="flex flex-col gap-3"><input type="email" placeholder="Your email" required class="px-5 py-3 rounded-xl text-gray-800 focus:outline-none font-accent font-semibold"> <button type="submit" class="px-5 py-3 rounded-xl font-accent font-bold text-white transition-all button-glow" style="background: rgba(255,255,255,0.2);"> Subscribe </button>
+       </form>
+      </div>
+     </div>
+     <div class="border-t border-pink-400 pt-12 text-center">
+      <p class="text-pink-200 font-light text-lg">© 2024 Bloom Elegance. Crafted with 💐 for those who celebrate life's beautiful moments.</p>
+     </div>
+    </div>
+   </footer>
+  </div>
+  <script>
+    // ===== CONFIGURATION =====
+    const defaultConfig = {
+      business_name: 'Bloom Elegance',
+      contact_address: '456 Petal Lane, Garden District, NY 10021',
+      contact_phone: '(555) BLOOMS-1',
+      contact_email: 'hello@bloomelegance.com'
+    };
+
+    let config = { ...defaultConfig };
+
+    // ===== CANVAS PARTICLE SYSTEM =====
+    class ParticleSystem {
+      constructor(canvasId) {
+        this.canvas = document.getElementById(canvasId);
+        if (!this.canvas) return;
+        
+        this.ctx = this.canvas.getContext('2d');
+        this.particles = [];
+        this.animationId = null;
+        this.resize();
+        this.createParticles();
+        this.animate();
+        
+        window.addEventListener('resize', () => this.resize());
+      }
+
+      resize() {
+        if (!this.canvas) return;
+        this.canvas.width = this.canvas.offsetWidth;
+        this.canvas.height = this.canvas.offsetHeight;
+      }
+
+      createParticles() {
+        for (let i = 0; i < 50; i++) {
+          this.particles.push({
+            x: Math.random() * this.canvas.width,
+            y: Math.random() * this.canvas.height,
+            radius: Math.random() * 3 + 1,
+            vx: (Math.random() - 0.5) * 2,
+            vy: (Math.random() - 0.5) * 2,
+            opacity: Math.random() * 0.5 + 0.2
+          });
+        }
+      }
+
+      animate() {
+        if (!this.canvas) return;
+        this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+
+        this.particles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+
+          if (p.x < 0 || p.x > this.canvas.width) p.vx *= -1;
+          if (p.y < 0 || p.y > this.canvas.height) p.vy *= -1;
+
+          this.ctx.fillStyle = `rgba(190, 24, 93, ${p.opacity})`;
+          this.ctx.beginPath();
+          this.ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          this.ctx.fill();
+        });
+
+        this.animationId = requestAnimationFrame(() => this.animate());
+      }
+    }
+
+    // ===== CANVAS DRAWING FUNCTIONS =====
+    function drawFlowerPattern(canvasId) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return;
+
+      const ctx = canvas.getContext('2d');
+      canvas.width = canvas.offsetWidth;
+      canvas.height = canvas.offsetHeight;
+
+      // Draw animated flower pattern
+      const time = Date.now() / 1000;
+
+      for (let i = 0; i < 5; i++) {
+        const x = (canvas.width / 6) * (i + 1);
+        const y = canvas.height / 2 + Math.sin(time + i) * 40;
+
+        drawFlower(ctx, x, y, 50 + Math.sin(time * 2 + i) * 10);
+      }
+
+      requestAnimationFrame(() => drawFlowerPattern(canvasId));
+    }
+
+    function drawFlower(ctx, x, y, scale) {
+      // Petals
+      for (let i = 0; i < 5; i++) {
+        const angle = (i / 5) * Math.PI * 2;
+        const px = x + Math.cos(angle) * scale * 0.6;
+        const py = y + Math.sin(angle) * scale * 0.6;
+
+        ctx.fillStyle = `rgba(190, 24, 93, ${0.6 + Math.sin(Date.now() / 1000 + i) * 0.2})`;
+        ctx.beginPath();
+        ctx.ellipse(px, py, scale * 0.4, scale * 0.6, angle, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Center
+      ctx.fillStyle = '#fbbf24';
+      ctx.beginPath();
+      ctx.arc(x, y, scale * 0.3, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // ===== NAVIGATION =====
+    function navigateToPage(pageName) {
+      document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+      });
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.classList.remove('active');
+      });
+
+      const targetPage = document.getElementById(`page-${pageName}`);
+      if (targetPage) {
+        targetPage.classList.add('active');
+        document.querySelectorAll(`[data-page="${pageName}"]`).forEach(link => {
+          if (link.classList.contains('nav-link')) {
+            link.classList.add('active');
+          }
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    document.querySelectorAll('[data-page]').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const pageName = link.getAttribute('data-page');
+        navigateToPage(pageName);
+      });
+    });
+
+    // ===== FILTER FUNCTIONALITY =====
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+        
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.classList.remove('active');
+          b.style.background = 'transparent';
+          b.style.color = 'var(--primary-color)';
+          b.style.borderColor = 'var(--primary-color)';
+        });
+
+        btn.classList.add('active');
+        btn.style.background = 'linear-gradient(135deg, var(--primary-color), var(--secondary-color))';
+        btn.style.color = 'white';
+
+        document.querySelectorAll('.arrangement-item').forEach(item => {
+          if (filter === 'all' || item.getAttribute('data-category') === filter) {
+            item.classList.remove('hidden');
+          } else {
+            item.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // ===== FORM HANDLING =====
+    document.getElementById('contact-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const form = e.target;
+      const successMsg = document.getElementById('form-success');
+      
+      form.style.display = 'none';
+      successMsg.classList.remove('hidden');
+      
+      setTimeout(() => {
+        form.reset();
+        form.style.display = 'block';
+        successMsg.classList.add('hidden');
+      }, 4000);
+    });
+
+    // ===== FAQ TOGGLE =====
+    document.querySelectorAll('.faq-toggle').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const answer = btn.nextElementSibling;
+        const toggle = btn.querySelector('.text-3xl');
+        
+        document.querySelectorAll('.faq-answer').forEach(ans => {
+          if (ans !== answer) {
+            ans.classList.add('hidden');
+            ans.style.maxHeight = '0';
+          }
+        });
+        document.querySelectorAll('.faq-toggle').forEach(b => {
+          if (b !== btn) {
+            b.querySelector('.text-3xl').textContent = '+';
+          }
+        });
+
+        if (answer.classList.contains('hidden')) {
+          answer.classList.remove('hidden');
+          answer.style.maxHeight = answer.scrollHeight + 'px';
+          toggle.textContent = '−';
+        } else {
+          answer.style.maxHeight = '0';
+          answer.classList.add('hidden');
+          toggle.textContent = '+';
+        }
+      });
+    });
+
+    // ===== SCROLL REVEAL ANIMATIONS =====
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.scroll-reveal').forEach(el => {
+      observer.observe(el);
+    });
+
+    // ===== COUNTER ANIMATION =====
+    function animateCounters() {
+      document.querySelectorAll('.counter').forEach(counter => {
+        const target = parseInt(counter.textContent);
+        const increment = target / 50;
+        let current = 0;
+
+        const updateCounter = () => {
+          current += increment;
+          if (current < target) {
+            counter.textContent = Math.floor(current) + '+';
+            requestAnimationFrame(updateCounter);
+          } else {
+            counter.textContent = target + '+';
+          }
+        };
+
+        updateCounter();
+      });
+    }
+
+    // ===== INITIALIZATION =====
+    window.addEventListener('load', () => {
+      // Initialize particle systems
+      new ParticleSystem('particleCanvas');
+      drawFlowerPattern('heroCanvas');
+      drawFlowerPattern('studioCanvas');
+      drawFlowerPattern('aboutCanvas');
+
+      animateCounters();
+
+      // Element SDK
+      if (window.elementSdk) {
+        window.elementSdk.init({
+          defaultConfig,
+          onConfigChange: async (cfg) => {
+            config = { ...defaultConfig, ...cfg };
+            document.getElementById('nav-business-name').textContent = config.business_name;
+            document.getElementById('footer-business-name').textContent = config.business_name;
+            document.getElementById('contact-address').textContent = config.contact_address;
+            document.getElementById('contact-phone').textContent = config.contact_phone;
+            document.getElementById('contact-email').textContent = config.contact_email;
+          },
+          mapToCapabilities: () => ({
+            recolorables: [],
+            borderables: [],
+            fontEditable: undefined,
+            fontSizeable: undefined
+          }),
+          mapToEditPanelValues: (cfg) => new Map([
+            ['business_name', cfg.business_name || defaultConfig.business_name],
+            ['contact_address', cfg.contact_address || defaultConfig.contact_address],
+            ['contact_phone', cfg.contact_phone || defaultConfig.contact_phone],
+            ['contact_email', cfg.contact_email || defaultConfig.contact_email]
+          ])
+        });
+      }
+    });
+
+    // ===== NEWSLETTER =====
+    document.getElementById('newsletter-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = e.target.querySelector('input');
+      const originalPlaceholder = input.placeholder;
+      
+      input.value = '';
+      input.placeholder = '✓ Thank you for subscribing!';
+      
+      setTimeout(() => {
+        input.placeholder = originalPlaceholder;
+      }, 2000);
+    });
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9ced5eff02cdb47c',t:'MTc3MTI0ODMyNy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
